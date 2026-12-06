@@ -1,16 +1,20 @@
-import { pageHead } from '@shipwords/core/seo';
+import { absoluteUrl, pageHead } from '@shipwords/core/seo';
 import site from '../../site.config';
+
+const updated = '2026-12-07';
 
 export const guides = {
   home: {
     path: '/',
+    lastmod: updated,
     label: 'Start a business',
     title: 'How to Start a Cleaning Business',
     description:
-      'Start a commercial cleaning business: follow the startup checklist, learn to price your first job, and find public and private contracts.',
+      'Start a commercial cleaning business with a downloadable checklist, an Austin startup cost example, and a worked quote for your first office job.',
   },
   contracts: {
     path: '/contracts',
+    lastmod: updated,
     label: 'Find contracts',
     title: 'How to Get Commercial Cleaning Contracts',
     description:
@@ -18,6 +22,7 @@ export const guides = {
   },
   pricing: {
     path: '/pricing',
+    lastmod: updated,
     label: 'Price a job',
     title: 'Commercial Cleaning Pricing: How to Build a Quote',
     description:
@@ -32,13 +37,23 @@ export const guides = {
   },
   texas: {
     path: '/texas',
+    lastmod: updated,
     label: 'Texas guide',
     title: 'How to Start a Cleaning Business in Texas',
     description:
       'Find Texas business registration, sales tax and workers’ compensation guidance for cleaning companies, plus public procurement links.',
   },
+  about: {
+    path: '/about',
+    lastmod: updated,
+    label: 'About',
+    title: 'About Jani Scout and Our Sources',
+    description:
+      'Learn how Jani Scout sources commercial cleaning guides, builds estimates, and handles corrections.',
+  },
   calculator: {
     path: '/calculator',
+    lastmod: updated,
     label: 'Quote calculator',
     title: 'Commercial Cleaning Quote Calculator',
     description:
@@ -50,6 +65,46 @@ export type GuideKey = keyof typeof guides;
 export const guidePages = Object.values(guides);
 
 export function guideHead(key: GuideKey) {
-  const { title, description, path } = guides[key];
-  return pageHead(site, { title: `${title} | ${site.name}`, description, path });
+  const guide = guides[key];
+  const { title, description, path } = guide;
+  const url = absoluteUrl(site, path);
+  const jsonLd: Record<string, unknown>[] = [];
+
+  if (key !== 'home') {
+    const trail: { name: string; path: string }[] = [{ name: 'Home', path: guides.home.path }];
+    if (key === 'rates') trail.push({ name: 'Pricing', path: guides.pricing.path });
+    trail.push({ name: guides[key].label, path });
+    jsonLd.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map(({ name, path }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item: absoluteUrl(site, path),
+      })),
+    });
+  }
+
+  if (key === 'calculator') {
+    jsonLd.push({
+      '@type': 'WebApplication',
+      name: title,
+      description,
+      url,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    });
+  } else if (key !== 'about') {
+    jsonLd.push({
+      '@type': 'Article',
+      headline: title,
+      description,
+      mainEntityOfPage: url,
+      publisher: { '@type': 'Organization', name: site.name, url: site.url },
+      ...('lastmod' in guide ? { dateModified: guide.lastmod } : {}),
+    });
+  }
+
+  return pageHead(site, { title: `${title} | ${site.name}`, description, path, jsonLd });
 }

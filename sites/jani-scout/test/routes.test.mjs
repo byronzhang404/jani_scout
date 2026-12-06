@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 const origin = process.env.TEST_ORIGIN ?? 'http://localhost:5030';
-const paths = ['/', '/contracts', '/pricing', '/pricing/rates-per-sq-ft', '/texas', '/calculator'];
+const paths = ['/', '/contracts', '/pricing', '/pricing/rates-per-sq-ft', '/texas', '/calculator', '/about'];
 
-test('six public pages render without redirects, with unique titles and canonical URLs', async () => {
+test('public pages render without redirects, with unique titles and canonical URLs', async () => {
   const titles = new Set();
   const descriptions = new Set();
   for (const path of paths) {

@@ -13,7 +13,35 @@ export const sources = {
   },
   sos: {
     label: 'Texas Secretary of State — business services',
-    url: 'https://www.sos.state.tx.us/corp/index.shtml',
+    url: 'https://www.sos.texas.gov/business/start-a-business',
+  },
+  texasFees: {
+    label: 'Texas Secretary of State — business filing fees',
+    url: 'https://www.sos.texas.gov/business/fee-schedule',
+  },
+  travisDba: {
+    label: 'Travis County Clerk — assumed business names',
+    url: 'https://countyclerk.traviscountytx.gov/departments/recording/dbas/',
+  },
+  austinPermits: {
+    label: 'City of Austin — types of permits',
+    url: 'https://www.austintexas.gov/development-services/types-permits',
+  },
+  permitFaq: {
+    label: 'Texas Comptroller — sales tax permit FAQs',
+    url: 'https://comptroller.texas.gov/taxes/sales/faq/permit.php',
+  },
+  taxExemption: {
+    label: 'Texas Comptroller — exempt organizations FAQs',
+    url: 'https://comptroller.texas.gov/taxes/exempt/faq.php',
+  },
+  workerNotices: {
+    label: 'Texas Department of Insurance — employer forms and notices',
+    url: 'https://www.tdi.texas.gov/forms/form20employer.html',
+  },
+  insuranceCosts: {
+    label: 'Insureon — cleaning business insurance costs',
+    url: 'https://www.insureon.com/cleaning-business-insurance/cost',
   },
   tax: {
     label: 'Texas Comptroller — cleaning and janitorial services',

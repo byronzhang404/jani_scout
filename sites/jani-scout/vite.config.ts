@@ -45,6 +45,7 @@ export default defineConfig(({ command }) => ({
               '/pricing/rates-per-sq-ft',
               '/texas',
               '/calculator',
+              '/about',
               '/privacy',
               '/terms',
               '/dmca',

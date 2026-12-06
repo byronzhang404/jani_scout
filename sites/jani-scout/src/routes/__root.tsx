@@ -98,6 +98,7 @@ function Layout() {
         </div>
         <nav aria-label="Footer navigation">
           <GuideLink name="rates" />
+          <GuideLink name="about" />
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/dmca">DMCA</a>

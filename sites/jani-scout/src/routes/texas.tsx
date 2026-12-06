@@ -19,8 +19,12 @@ function Texas() {
             <>
               <ol>
                 <li>
-                  Choose the entity and business name. Check the Texas Secretary of State’s filing guidance
-                  and confirm any assumed-name filing that applies to your structure.
+                  Choose the entity and business name. A sole proprietor using an assumed name in Travis
+                  County pays a $23 base filing fee for one owner. In-office acknowledgments add $2 each.
+                </li>
+                <li>
+                  A Texas LLC pays $300 to file its certificate of formation (Form 205). An LLC operating
+                  under a different name files a $25 assumed-name certificate with the state (Form 503).
                 </li>
                 <li>Check whether you need an EIN. If you do, apply directly through the IRS for free.</li>
                 <li>
@@ -29,7 +33,16 @@ function Texas() {
                   permits.
                 </li>
               </ol>
-              <Sources items={[sources.startTexas, sources.sos, sources.irs]} />
+              <Sources
+                items={[
+                  sources.travisDba,
+                  sources.texasFees,
+                  sources.sos,
+                  sources.startTexas,
+                  sources.austinPermits,
+                  sources.irs,
+                ]}
+              />
             </>
           ),
         },
@@ -39,18 +52,24 @@ function Texas() {
           content: (
             <>
               <p>
-                The Texas Comptroller generally treats janitorial and custodial services as taxable. Review
-                the cleaning-specific guidance, check whether you need a sales tax permit, and verify the rate
-                and treatment before you invoice.
+                Routine office, warehouse and restaurant cleaning is generally taxable. For a taxable job,
+                collect state and applicable local sales taxes on the amount billed for the service. Apply for
+                a Texas sales tax permit before selling taxable services. The permit has no application fee,
+                though the Comptroller may require a security bond.
               </p>
-              <Callout title="Do not assume every customer is taxed the same way">
+              <p>
+                Pay tax on equipment and products you use to do the work. For a taxable service, a resale
+                certificate can apply to goods you transfer to the customer, such as toilet paper, paper
+                towels and hand soap left for their use.
+              </p>
+              <Callout title="When a customer claims an exemption">
                 <p>
-                  For a customer claiming exemption, confirm the documents you need before leaving tax off an
-                  invoice. Specialized or mixed scopes may need separate analysis. This guide is general
-                  information, not tax advice.
+                  Ask for documentation that supports the exemption before leaving tax off an invoice. For
+                  example, a qualifying exempt organization can issue an exemption certificate for purchases
+                  that further its exempt purpose.
                 </p>
               </Callout>
-              <Sources items={[sources.tax, sources.permit]} />
+              <Sources items={[sources.tax, sources.permit, sources.permitFaq, sources.taxExemption]} />
             </>
           ),
         },
@@ -66,10 +85,11 @@ function Texas() {
                 those projects. Private customers can also set their own coverage requirements.
               </p>
               <p>
-                For a public bid, verify the solicitation’s policy limits, certificate wording and deadline;
-                do not assume another contract’s requirements will transfer.
+                If you employ staff and choose to operate without workers’ compensation, check Texas’s
+                noncoverage reporting and employee notice requirements. For a public bid, verify the
+                solicitation’s policy limits, certificate wording and deadline.
               </p>
-              <Sources items={[sources.insurance]} />
+              <Sources items={[sources.insurance, sources.workerNotices]} />
             </>
           ),
         },
@@ -116,8 +136,8 @@ function Texas() {
                 the job.
               </p>
               <p className="verification-note">
-                State guidance and source links reviewed December 2026. Recheck rules and portal instructions
-                before you act.
+                State guidance and source links reviewed December 7, 2026. Recheck rules and portal
+                instructions before you act.
               </p>
             </>
           ),

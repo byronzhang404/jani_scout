@@ -87,8 +87,8 @@ function Calculator() {
         </nav>
         <h1>Commercial cleaning quote calculator</h1>
         <p className="guide-deck">
-          Estimate what to charge from your own labor, supplies and margin. Get a quote per visit, per month
-          and per square foot without signing up.
+          Use this free calculator to estimate what to charge from your own labor, supplies and margin. Get a
+          quote per visit, per month and per square foot without signing up.
         </p>
       </header>
       <div className="estimate-grid">
@@ -194,9 +194,9 @@ function Calculator() {
       <section className="calculator-help article-body">
         <h2>How the calculator works</h2>
         <p>
-          It adds employer burden to base wages, then adds supplies and overhead per visit. Your price is that
-          cost divided by one minus your target margin. The tool runs in this browser and does not send your
-          inputs to a server.
+          Use it as a cleaning cost calculator with a 0% margin to see the included cost, or enter a target
+          margin to price a janitorial bid. It adds employer burden to base wages, then adds supplies and
+          overhead per visit. The tool runs in your browser and keeps your inputs there.
         </p>
         <p>
           See the <GuideLink name="pricing">commercial cleaning pricing guide</GuideLink> for the office

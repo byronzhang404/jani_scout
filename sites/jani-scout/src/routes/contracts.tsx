@@ -118,10 +118,39 @@ function Contracts() {
                 supplied separate monthly and annual price columns for each building. It also called out
                 insurance and employee security checks. A bidder could quote either building or both.
               </p>
+              <h3>Courthouse scope by frequency</h3>
+              <dl className="directory">
+                <div>
+                  <dt>Three times per week</dt>
+                  <dd>
+                    Empty bins and replace liners, clean and restock restrooms, vacuum and spot clean carpet.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Weekly</dt>
+                  <dd>Clean the entrance glass, restroom doors, mirrors and partitions.</dd>
+                </div>
+                <div>
+                  <dt>Monthly</dt>
+                  <dd>Clean interior glass, high ledges and supply and return vents.</dd>
+                </div>
+                <div>
+                  <dt>Supplies</dt>
+                  <dd>
+                    The contractor provides cleaning supplies and paper products and refills dispensers.
+                  </dd>
+                </div>
+              </dl>
               <p>
-                Notice the distinction between the packet and the December 1 award minutes: item 29 confirms a
-                vote to award and authorize signing, but it does not give the award price. Use the packet as a{' '}
-                <strong>submission example</strong>, not as a price benchmark or a currently open lead.
+                For your next walkthrough, record the area, task, frequency and who supplies consumables for
+                each line of your scope. See{' '}
+                <a href={`${sources.matagorda.url}#page=9`}>pages 9–11 of the county packet</a> for the full
+                specifications. Then use the <GuideLink name="pricing">pricing guide</GuideLink> to estimate
+                labor.
+              </p>
+              <p>
+                This solicitation is historical. Item 29 of the December 1, 2025 minutes records the vote to
+                award and authorize signing. The minutes do not state the award price.
               </p>
               <Sources items={[sources.matagorda, sources.matagordaMinutes]} />
             </>

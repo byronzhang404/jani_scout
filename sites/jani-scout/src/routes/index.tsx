@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { GuideLink, Sources } from '~/site/editorial';
+import { ExampleQuote, GuideLink, Sources } from '~/site/editorial';
 import { type GuideKey, guideHead, guides } from '~/site/guide-meta';
 import { sources } from '~/site/guide-sources';
+import { StartupBudget } from '~/site/startup-budget';
 
 const topics = [
   ['home', 'Register, get insured, and plan your launch.'],
@@ -51,8 +52,17 @@ function Home() {
       <section id="startup" className="startup article-body" aria-labelledby="startup-heading">
         <h2 id="startup-heading">The startup checklist</h2>
         <p>
-          Start with work you can staff reliably. A few small offices with repeat visits can teach you more
-          about your costs than a broad menu of specialized services.
+          Start with work you can staff reliably. Use the checklist from setup through the first few visits,
+          then compare the hours and supplies you used with what you quoted.
+        </p>
+        <p className="field-actions">
+          <a
+            className="field-button secondary"
+            href="/resources/cleaning-business-startup-checklist.txt"
+            download
+          >
+            Download the startup checklist
+          </a>
         </p>
         <ol className="startup-steps">
           <li>
@@ -81,6 +91,22 @@ function Home() {
             </p>
           </li>
           <li>
+            <h3>Buy for your first site and plan for cash flow</h3>
+            <p>
+              Use the <a href="#startup-budget">Austin startup budget</a> to list one-time purchases,
+              recurring bills and supplies needed per visit. Keep enough cash for expenses between the first
+              service date and the customer’s payment date.
+            </p>
+          </li>
+          <li>
+            <h3>Choose your first contract channel</h3>
+            <p>
+              Ask local property managers how vendors apply and when they review their contracts. For public
+              bids, check walkthroughs, insurance and deadlines with the{' '}
+              <GuideLink name="contracts">contract checklist</GuideLink>.
+            </p>
+          </li>
+          <li>
             <h3>Walk a site before giving it a price</h3>
             <p>
               Record actual cleanable area, visit frequency, access hours and who supplies consumables. Use
@@ -89,15 +115,79 @@ function Home() {
             </p>
           </li>
           <li>
-            <h3>Choose your first contract channel</h3>
+            <h3>Calculate a price and send a written quote</h3>
             <p>
-              Start with local property managers or a public bid whose scope and staffing you can handle. Use
-              the <GuideLink name="contracts">contract checklist</GuideLink> to decide whether an opportunity
-              is worth pursuing.
+              Count your own on-site time, materials, travel and overhead. Put dates, frequencies, exclusions
+              and payment terms in writing. If the buyer wants a{' '}
+              <GuideLink name="rates">rate per square foot</GuideLink>, state the area and billing period.
+            </p>
+          </li>
+          <li>
+            <h3>Set up the first visit</h3>
+            <p>
+              Confirm keys or access codes, cleaning hours, who supplies restroom stock and whom to call if
+              you find damage or cannot enter. Share the agreed task schedule with everyone doing the work.
+            </p>
+          </li>
+          <li>
+            <h3>Check actual costs after the first visits</h3>
+            <p>
+              Log time and supplies by visit, confirm when the invoice is due, and compare actual costs with
+              the quote. Record any scope changes and agree on added work with the customer before doing it.
             </p>
           </li>
         </ol>
         <Sources items={[sources.sba, sources.irs, sources.startTexas]} />
+      </section>
+      <StartupBudget />
+      <section id="first-quote" className="startup article-body" aria-labelledby="first-quote-heading">
+        <h2 id="first-quote-heading">Price your first office cleaning job</h2>
+        <ExampleQuote />
+        <p>
+          Texas Workforce Commission’s 2025 hourly median for janitors and cleaners in the Austin metro was{' '}
+          <a href={sources.wages.url}>$17.75</a>. Use your actual hourly labor cost when quoting. Open the{' '}
+          <GuideLink name="calculator">free commercial cleaning quote calculator</GuideLink> and select “Load
+          office example” to recreate the quote and try your own numbers.
+        </p>
+      </section>
+      <section id="startup-faq" className="startup article-body" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common startup questions</h2>
+        <h3>Do I need an LLC to start?</h3>
+        <p>
+          You can operate as a sole proprietor. An LLC is a separate choice with its own filing and ongoing
+          obligations. Check assumed-name rules for the business structure and name you plan to use.
+        </p>
+        <h3>How much should I set aside to start?</h3>
+        <p>
+          Add your actual filing fees and delivered equipment costs. Then list monthly bills and the costs you
+          will pay before your first invoice clears. Use the <a href="#startup-budget">Austin example</a> to
+          see the line items.
+        </p>
+        <h3>Do I need an EIN?</h3>
+        <p>
+          It depends on your structure and whether you hire employees. Check the{' '}
+          <a href={sources.irs.url}>IRS eligibility and requirements</a>. You can apply directly for free.
+        </p>
+        <h3>Do Texas cleaners charge sales tax?</h3>
+        <p>
+          Routine commercial cleaning is generally taxable. The{' '}
+          <GuideLink name="texas">Texas guide</GuideLink> covers permits, supplies and customer exemptions.
+        </p>
+        <h3>What should I include in my first proposal?</h3>
+        <p>
+          List the rooms and tasks, the service frequency, who supplies consumables, the price and billing
+          period, exclusions, and how you will handle extra work.
+        </p>
+        <h3>Where can I look for my first client?</h3>
+        <p>
+          Start with property managers in the area you can serve. Look at public bids when you can meet their
+          walkthrough, staffing and insurance requirements. Use the{' '}
+          <GuideLink name="contracts">contracts guide</GuideLink> to compare those options.
+        </p>
+        <p className="verification-note">
+          Updated <time dateTime={guides.home.lastmod}>December 7, 2026</time>.{' '}
+          <GuideLink name="about">How this guide is sourced</GuideLink>.
+        </p>
       </section>
     </>
   );

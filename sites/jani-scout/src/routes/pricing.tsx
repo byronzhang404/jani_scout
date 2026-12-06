@@ -30,7 +30,8 @@ function Pricing() {
               <p>
                 Estimate labor in <strong>person-hours</strong>. Two cleaners working for 90 minutes is three
                 labor hours. Track the first few visits against your estimate, then use those observations for
-                the next job.
+                the next job. Use the <a href="/contracts#matagorda-case">Matagorda scope example</a> to see
+                how a buyer lists frequencies and assigns supplies.
               </p>
             </>
           ),
