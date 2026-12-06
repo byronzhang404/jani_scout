@@ -1,0 +1,16 @@
+Item,Your value,Unit,Notes
+Cleanable area,,sq ft,Exclude spaces outside the scope
+Visits per week,,visits,Use 0.5 for every other week
+Labor hours per visit,,person-hours,Add time for all cleaners
+Base hourly wage,,USD per hour,Use your actual wage
+Employer labor burden,,percent,Percent of base wages for included employer costs
+Supplies per visit,,USD,Exclude supplies furnished by the buyer
+Overhead per visit,,USD,Allocate travel equipment and administration
+Target gross margin,,percent,Margin is a share of the selling price rather than markup on cost
+Loaded labor per visit,,USD,Labor hours times hourly wage times one plus burden as a decimal
+Total included cost per visit,,USD,Loaded labor plus supplies plus overhead
+Quote per visit before tax,,USD,Total included cost divided by one minus target margin as a decimal
+Average monthly quote before tax,,USD,Quote per visit times weekly visits times 52 divided by 12
+Monthly rate per cleanable sq ft,,USD per sq ft,Monthly quote divided by cleanable square feet
+Scope and exclusions,,,List tasks frequencies scheduled extras and who supplies materials
+Applicable sales tax,,,Verify treatment and show separately when applicable
