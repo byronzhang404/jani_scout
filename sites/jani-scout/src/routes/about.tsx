@@ -13,6 +13,17 @@ function About() {
       related={['home', 'texas', 'pricing']}
       sections={[
         {
+          id: 'editorial-credit',
+          title: 'Who publishes these guides',
+          content: (
+            <p>
+              The guides are published under the site’s name. We show when we last checked the sources and
+              link to the documents we used. The byline does not indicate that a cleaning practitioner, tax
+              professional or independent reviewer has signed off on the guide.
+            </p>
+          ),
+        },
+        {
           id: 'sources',
           title: 'Where the information comes from',
           content: (

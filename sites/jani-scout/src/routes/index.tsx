@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ExampleQuote, GuideLink, Sources } from '~/site/editorial';
+import { ArticleCredit, ExampleQuote, GuideLink, Sources } from '~/site/editorial';
 import { type GuideKey, guideHead, guides } from '~/site/guide-meta';
 import { sources } from '~/site/guide-sources';
 import { StartupBudget } from '~/site/startup-budget';
@@ -184,10 +184,7 @@ function Home() {
           walkthrough, staffing and insurance requirements. Use the{' '}
           <GuideLink name="contracts">contracts guide</GuideLink> to compare those options.
         </p>
-        <p className="verification-note">
-          Updated <time dateTime={guides.home.lastmod}>December 7, 2026</time>.{' '}
-          <GuideLink name="about">How this guide is sourced</GuideLink>.
-        </p>
+        <ArticleCredit name="home" />
       </section>
     </>
   );

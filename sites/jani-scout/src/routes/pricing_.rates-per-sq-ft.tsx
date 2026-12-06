@@ -36,6 +36,10 @@ function Rates() {
                 <strong>{unitUsd(exampleResult.perSqFtPerMonth)} per sq ft per month</strong>. This is a
                 hypothetical quote, not a recommended rate.
               </p>
+              <p>
+                If a buyer asks for a square-foot quote, put the monthly total, cleanable area and visit
+                frequency next to the rate. That gives the buyer enough detail to check the calculation.
+              </p>
             </>
           ),
         },

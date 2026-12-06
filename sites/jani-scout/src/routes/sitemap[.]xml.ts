@@ -9,10 +9,7 @@ export const Route = createFileRoute('/sitemap.xml')({
       GET: () =>
         sitemapXml(
           site,
-          guidePages.map((page) => ({
-            path: page.path,
-            lastmod: 'lastmod' in page ? page.lastmod : undefined,
-          })),
+          guidePages.map(({ path, lastmod }) => ({ path, lastmod })),
         ),
     },
   },

@@ -30,6 +30,7 @@ export const guides = {
   },
   rates: {
     path: '/pricing/rates-per-sq-ft',
+    lastmod: updated,
     label: 'Rates per square foot',
     title: 'Commercial Cleaning Rates per Square Foot',
     description:
@@ -64,11 +65,31 @@ export const guides = {
 export type GuideKey = keyof typeof guides;
 export const guidePages = Object.values(guides);
 
+const articleAuthor = {
+  '@type': 'Organization',
+  name: site.name,
+  url: absoluteUrl(site, guides.about.path),
+};
+
+const sourceReviewDates: Partial<Record<GuideKey, string>> = {
+  home: updated,
+  contracts: updated,
+  pricing: updated,
+  rates: '2026-12-06',
+  texas: updated,
+};
+
+export function getArticleCredit(key: GuideKey) {
+  const dateReviewed = sourceReviewDates[key];
+  return dateReviewed ? { author: articleAuthor, datePublished: '2026-12-06', dateReviewed } : undefined;
+}
+
 export function guideHead(key: GuideKey) {
   const guide = guides[key];
   const { title, description, path } = guide;
   const url = absoluteUrl(site, path);
   const jsonLd: Record<string, unknown>[] = [];
+  const credit = getArticleCredit(key);
 
   if (key !== 'home') {
     const trail: { name: string; path: string }[] = [{ name: 'Home', path: guides.home.path }];
@@ -95,14 +116,16 @@ export function guideHead(key: GuideKey) {
       operatingSystem: 'Any',
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
     });
-  } else if (key !== 'about') {
+  } else if (credit) {
     jsonLd.push({
       '@type': 'Article',
       headline: title,
       description,
       mainEntityOfPage: url,
+      author: credit.author,
+      datePublished: credit.datePublished,
       publisher: { '@type': 'Organization', name: site.name, url: site.url },
-      ...('lastmod' in guide ? { dateModified: guide.lastmod } : {}),
+      dateModified: guide.lastmod,
     });
   }
 

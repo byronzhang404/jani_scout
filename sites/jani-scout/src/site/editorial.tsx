@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { type GuideKey, guides } from './guide-meta';
+import { type GuideKey, getArticleCredit, guides } from './guide-meta';
 import { calculateQuote, EXAMPLE_QUOTE } from './quote';
 
 interface GuideSection {
@@ -20,6 +20,21 @@ export const exampleResult = calculateQuote(EXAMPLE_QUOTE)!;
 
 export function GuideLink({ name, children }: { name: GuideKey; children?: ReactNode }) {
   return <a href={guides[name].path}>{children ?? guides[name].label}</a>;
+}
+
+const articleDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+export function ArticleCredit({ name }: { name: GuideKey }) {
+  const credit = getArticleCredit(name);
+  if (!credit) return null;
+  const { author, datePublished, dateReviewed } = credit;
+  return (
+    <p className="verification-note">
+      By <GuideLink name="about">{author.name}</GuideLink> · Published{' '}
+      <time dateTime={datePublished}>{articleDate.format(new Date(datePublished))}</time> · Sources reviewed{' '}
+      <time dateTime={dateReviewed}>{articleDate.format(new Date(dateReviewed))}</time>
+    </p>
+  );
 }
 
 export function GuideArticle({
@@ -71,6 +86,7 @@ export function GuideArticle({
               {content}
             </section>
           ))}
+          <ArticleCredit name={name} />
           <nav className="article-next" aria-label="Related guides">
             <p>Keep going</p>
             {related.map((link) => (

@@ -58,9 +58,10 @@ function Document({ children }: { children: ReactNode }) {
 }
 
 const navigation = [
-  [guides.home.path, 'Start here'],
+  [guides.home.path, guides.home.label],
   [guides.contracts.path, 'Contracts'],
   [guides.pricing.path, 'Pricing'],
+  [guides.rates.path, 'Rates'],
   [guides.texas.path, 'Texas'],
   [guides.calculator.path, 'Calculator'],
 ] as const;

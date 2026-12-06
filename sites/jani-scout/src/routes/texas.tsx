@@ -135,10 +135,7 @@ function Texas() {
                 <GuideLink name="contracts">commercial cleaning bid checklist</GuideLink> before estimating
                 the job.
               </p>
-              <p className="verification-note">
-                State guidance and source links reviewed December 7, 2026. Recheck rules and portal
-                instructions before you act.
-              </p>
+              <p>Recheck rules and portal instructions before filing or submitting a bid.</p>
             </>
           ),
         },
