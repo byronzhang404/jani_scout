@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { type FormEvent, useState } from 'react';
-import { GuideLink, unitUsd, usd } from '~/site/editorial';
+import { ArticleCredit, GuideLink, unitUsd, usd } from '~/site/editorial';
 import { guideHead } from '~/site/guide-meta';
 import { calculateQuote, EXAMPLE_QUOTE, type Quote, type QuoteInput } from '~/site/quote';
 
@@ -203,6 +203,7 @@ function Calculator() {
           walkthrough or the <GuideLink name="rates">square-foot rates guide</GuideLink> to compare two quote
           formats.
         </p>
+        <ArticleCredit name="calculator" />
       </section>
     </article>
   );

@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { Fragment } from 'react';
 import { ArticleCredit, ExampleQuote, GuideLink, Sources } from '~/site/editorial';
 import { type GuideKey, guideHead, guides } from '~/site/guide-meta';
 import { sources } from '~/site/guide-sources';
@@ -13,7 +14,72 @@ const topics = [
   ['calculator', 'Estimate a quote from your own costs.'],
 ] as const satisfies ReadonlyArray<readonly [GuideKey, string]>;
 
-export const Route = createFileRoute('/')({ head: () => guideHead('home'), component: Home });
+type AnswerPart = string | { text: string; href: string };
+
+const startupFaq: readonly { question: string; answer: readonly AnswerPart[] }[] = [
+  {
+    question: 'Do I need an LLC to start?',
+    answer: [
+      'You can operate as a sole proprietor. An LLC is a separate choice with its own filing and ongoing obligations. Check assumed-name rules for the business structure and name you plan to use.',
+    ],
+  },
+  {
+    question: 'How much should I set aside to start?',
+    answer: [
+      'Add your actual filing fees and delivered equipment costs. Then list monthly bills and the costs you will pay before your first invoice clears. Use the ',
+      { text: 'Austin example', href: '#startup-budget' },
+      ' to see the line items.',
+    ],
+  },
+  {
+    question: 'Do I need an EIN?',
+    answer: [
+      'It depends on your structure and whether you hire employees. Check the ',
+      { text: 'IRS eligibility and requirements', href: sources.irs.url },
+      '. You can apply directly for free.',
+    ],
+  },
+  {
+    question: 'Do Texas cleaners charge sales tax?',
+    answer: [
+      'Routine commercial cleaning is generally taxable. The ',
+      { text: 'Texas guide', href: guides.texas.path },
+      ' covers permits, supplies and customer exemptions.',
+    ],
+  },
+  {
+    question: 'What should I include in my first proposal?',
+    answer: [
+      'List the rooms and tasks, the service frequency, who supplies consumables, the price and billing period, exclusions, and how you will handle extra work.',
+    ],
+  },
+  {
+    question: 'Where can I look for my first client?',
+    answer: [
+      'Start with property managers in the area you can serve. Look at public bids when you can meet their walkthrough, staffing and insurance requirements. Use the ',
+      { text: 'contracts guide', href: guides.contracts.path },
+      ' to compare those options.',
+    ],
+  },
+];
+
+export const Route = createFileRoute('/')({
+  head: () =>
+    guideHead('home', [
+      {
+        '@type': 'FAQPage',
+        mainEntity: startupFaq.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: answer.map((part) => (typeof part === 'string' ? part : part.text)).join(''),
+          },
+        })),
+      },
+    ]),
+  component: Home,
+});
 
 function Home() {
   return (
@@ -152,38 +218,22 @@ function Home() {
       </section>
       <section id="startup-faq" className="startup article-body" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Common startup questions</h2>
-        <h3>Do I need an LLC to start?</h3>
-        <p>
-          You can operate as a sole proprietor. An LLC is a separate choice with its own filing and ongoing
-          obligations. Check assumed-name rules for the business structure and name you plan to use.
-        </p>
-        <h3>How much should I set aside to start?</h3>
-        <p>
-          Add your actual filing fees and delivered equipment costs. Then list monthly bills and the costs you
-          will pay before your first invoice clears. Use the <a href="#startup-budget">Austin example</a> to
-          see the line items.
-        </p>
-        <h3>Do I need an EIN?</h3>
-        <p>
-          It depends on your structure and whether you hire employees. Check the{' '}
-          <a href={sources.irs.url}>IRS eligibility and requirements</a>. You can apply directly for free.
-        </p>
-        <h3>Do Texas cleaners charge sales tax?</h3>
-        <p>
-          Routine commercial cleaning is generally taxable. The{' '}
-          <GuideLink name="texas">Texas guide</GuideLink> covers permits, supplies and customer exemptions.
-        </p>
-        <h3>What should I include in my first proposal?</h3>
-        <p>
-          List the rooms and tasks, the service frequency, who supplies consumables, the price and billing
-          period, exclusions, and how you will handle extra work.
-        </p>
-        <h3>Where can I look for my first client?</h3>
-        <p>
-          Start with property managers in the area you can serve. Look at public bids when you can meet their
-          walkthrough, staffing and insurance requirements. Use the{' '}
-          <GuideLink name="contracts">contracts guide</GuideLink> to compare those options.
-        </p>
+        {startupFaq.map(({ question, answer }) => (
+          <Fragment key={question}>
+            <h3>{question}</h3>
+            <p>
+              {answer.map((part) =>
+                typeof part === 'string' ? (
+                  part
+                ) : (
+                  <a key={part.href} href={part.href}>
+                    {part.text}
+                  </a>
+                ),
+              )}
+            </p>
+          </Fragment>
+        ))}
         <ArticleCredit name="home" />
       </section>
     </>

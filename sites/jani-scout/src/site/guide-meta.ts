@@ -77,6 +77,7 @@ const sourceReviewDates: Partial<Record<GuideKey, string>> = {
   pricing: updated,
   rates: '2026-12-06',
   texas: updated,
+  calculator: '2026-12-07',
 };
 
 export function getArticleCredit(key: GuideKey) {
@@ -84,7 +85,7 @@ export function getArticleCredit(key: GuideKey) {
   return dateReviewed ? { author: articleAuthor, datePublished: '2026-12-06', dateReviewed } : undefined;
 }
 
-export function guideHead(key: GuideKey) {
+export function guideHead(key: GuideKey, additionalJsonLd: readonly Record<string, unknown>[] = []) {
   const guide = guides[key];
   const { title, description, path } = guide;
   const url = absoluteUrl(site, path);
@@ -129,5 +130,10 @@ export function guideHead(key: GuideKey) {
     });
   }
 
-  return pageHead(site, { title: `${title} | ${site.name}`, description, path, jsonLd });
+  return pageHead(site, {
+    title: `${title} | ${site.name}`,
+    description,
+    path,
+    jsonLd: [...jsonLd, ...additionalJsonLd],
+  });
 }
